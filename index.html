@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orçamento de Caixas</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <header class="topo">
+    <h1>Orçamento de Caixas</h1>
+    <p>Embalagens Modelo · dados fictícios para demonstração</p>
+  </header>
+
+  <main class="conteudo">
+    <form class="formulario" onsubmit="return false">
+      <div class="linha">
+        <label>Cliente
+          <input type="text" id="cliente" placeholder="Nome do cliente" autocomplete="off" />
+        </label>
+        <label>Prazo de pagamento
+          <select id="prazo"></select>
+        </label>
+      </div>
+
+      <label>Modelo
+        <select id="modelo">
+          <option value="maleta">Caixa maleta (abas normais)</option>
+          <option value="meia">Meia maleta (abas só de um lado)</option>
+          <option value="sobreposta">Abas sobrepostas</option>
+          <option value="chapa">Chapa lisa / divisória</option>
+          <option value="planificado">Corte e vinco (medida do planificado)</option>
+        </select>
+      </label>
+
+      <div class="linha">
+        <label id="rotulo-comprimento">Comprimento (mm)
+          <input type="number" id="comprimento" min="1" value="400" />
+        </label>
+        <label id="rotulo-largura">Largura (mm)
+          <input type="number" id="largura" min="1" value="300" />
+        </label>
+        <label id="rotulo-altura">Altura (mm)
+          <input type="number" id="altura" min="1" value="250" />
+        </label>
+      </div>
+      <p class="dica" id="dica-medidas">Medidas internas. A folga da onda e a aba de cola entram no cálculo.</p>
+
+      <div class="linha">
+        <label>Papelão
+          <select id="papelao"></select>
+        </label>
+        <label>Quantidade
+          <input type="number" id="quantidade" min="1" step="1" value="1000" />
+        </label>
+      </div>
+
+      <div class="linha">
+        <label>Impressão
+          <select id="cores">
+            <option value="0">Sem impressão</option>
+            <option value="1">1 cor</option>
+            <option value="2">2 cores</option>
+            <option value="3">3 cores</option>
+          </select>
+        </label>
+        <label>Desconto (%)
+          <input type="number" id="desconto" min="0" max="30" step="0.5" value="0" />
+        </label>
+      </div>
+
+      <label class="opcao">
+        <input type="checkbox" id="corte-vinco" /> Passa no corte e vinco
+      </label>
+
+      <label>Descrição do item (opcional)
+        <input type="text" id="descricao" placeholder="Ex: caixa de transporte" autocomplete="off" />
+      </label>
+
+      <div class="acoes">
+        <button type="button" class="botao amarelo" id="adicionar">Adicionar ao orçamento</button>
+        <button type="button" class="botao" id="limpar">Limpar medidas</button>
+      </div>
+    </form>
+
+    <section class="resultado">
+      <div class="preco">
+        <div>
+          <span class="rotulo">Preço por caixa</span>
+          <p class="preco-unitario" id="preco-unitario">—</p>
+        </div>
+        <div>
+          <span class="rotulo">Total do item</span>
+          <p class="preco-total" id="preco-total">—</p>
+        </div>
+      </div>
+
+      <div class="numeros">
+        <div><span class="rotulo">Preço por kg</span><b id="preco-kg">—</b></div>
+        <div><span class="rotulo">Peso da caixa</span><b id="peso-caixa">—</b></div>
+        <div><span class="rotulo">Peso do item</span><b id="peso-item">—</b></div>
+        <div><span class="rotulo">Faixa de volume</span><b id="faixa">—</b></div>
+      </div>
+
+      <p class="aviso" id="aviso">Preencha as medidas.</p>
+
+      <div class="desenho">
+        <svg id="chapa"></svg>
+      </div>
+      <p class="dica" id="info-chapa"></p>
+
+      <label class="opcao">
+        <input type="checkbox" id="mostrar-margem" /> Mostrar custo e margem
+      </label>
+      <div class="margem" id="margem"></div>
+    </section>
+  </main>
+
+  <section class="bloco">
+    <h2>Itens do orçamento</h2>
+    <div class="rolagem" id="lista-itens"></div>
+    <div class="acoes">
+      <button type="button" class="botao amarelo" id="copiar">Copiar texto do orçamento</button>
+      <button type="button" class="botao" id="novo">Novo orçamento</button>
+      <span class="mensagem" id="mensagem"></span>
+    </div>
+    <pre class="texto" id="texto"></pre>
+  </section>
+
+  <section class="bloco">
+    <h2>Tabela de preços (R$/kg)</h2>
+    <p class="dica">O preço depende do peso do item. Prazos parcelados usam o prazo médio, ex: 28/35/42 = 35 dias.</p>
+    <div class="rolagem">
+      <table class="tabela" id="tabela-precos"></table>
+    </div>
+  </section>
+
+  <script src="js/script.js"></script>
+</body>
+
+</html>
